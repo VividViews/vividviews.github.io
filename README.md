@@ -19,7 +19,7 @@ existing third-party assets and behavior.
 
 - Review copy and approve the catalog design.
 - Remove the `noindex,nofollow` tags from both new HTML pages when launching.
-- Set canonical URLs and a sitemap after choosing Fieldwork's independent domain.
+- Set canonical URLs and a sitemap after connecting Fieldwork's subdomain, fieldwork.vividviews.co.
 - Keep `CNAME` as vividviews.co for the main catalog. Do not reuse it on the app site.
 - Connect production signup and tested billing before replacing the invitation
   request links with subscription buttons. Never link public customers to staging.
