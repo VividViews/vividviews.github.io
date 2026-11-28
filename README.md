@@ -55,3 +55,12 @@ are explicitly described as unavailable or still being prepared.
 - Connect verified production signup and tested billing before enabling subscriptions.
   Shared identity and per-application entitlements require backend work; the static
   marketing website does not implement them.
+
+## Prepared Fieldwork signup launch
+
+The `feat/fieldwork-signup` branch prepares $49/$99/$199 monthly plan cards and
+links to `fieldwork.vividviews.co/signup?plan=starter|team|growth`. Do not merge
+or publish until Fieldwork production has passed email, billing, signup, owner
+setup and final-domain acceptance. The public website stays invitation-only
+until that cutover. Prices match the server-owned Fieldwork catalog. Shared
+sign-in across future applications and hosted AI remain explicitly unavailable.
