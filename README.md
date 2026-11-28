@@ -1,36 +1,57 @@
-# Vivid Views application catalog preview
+# Vivid Views
 
-Application-first redesign for vividviews.co. The current consulting and 3D
-visualization page is preserved as `services.html`, including its existing
-Formspree contact form and relative media links. The new catalog uses email
-links, not a simulated signup or checkout. Fieldwork is labeled early access;
-AI, shared sign-in, and public billing are explicitly described as pending.
+A new application-first website with a quiet, Apple-inspired layout, translucent
+panels, charcoal and mint colors, generous typography, and light/dark appearances.
+The homepage, Fieldwork page, and Studio page share the same design system.
 
 This branch is a reviewable preview. It has not replaced the live website.
 
 ## Preview
 
-From this directory, run `python3 -m http.server 8781 --bind 127.0.0.1` and open
-http://localhost:8781. No build or third-party JavaScript dependencies are needed
-for the new catalog and product pages. The preserved services page retains its
-existing third-party assets and behavior.
+Run `python3 -m http.server 8781 --bind 127.0.0.1` in this directory and open
+http://localhost:8781. All three pages use local CSS, JavaScript, and assets;
+there is no build step or third-party JavaScript dependency.
 
-## Before publishing
+- `/`: application collection and interactive Fieldwork concept tabs.
+- `/fieldwork/`: features, early-access request links, and FAQs.
+- `/services.html`: custom software, automation, visualization gallery, and contact.
 
-- Review copy and approve the catalog design.
-- Remove the `noindex,nofollow` tags from both new HTML pages when launching.
-- Set canonical URLs and a sitemap after connecting Fieldwork's subdomain, fieldwork.vividviews.co.
-- Keep `CNAME` as vividviews.co for the main catalog. Do not reuse it on the app site.
-- Connect production signup and tested billing before replacing the invitation
-  request links with subscription buttons. Never link public customers to staging.
-- Shared identity and per-company/per-application entitlements require backend
-  work in the platform; static marketing pages do not provide these capabilities.
-- Review existing services claims and contact form separately before relaunch.
+The existing Vivid Views portfolio images and Formspree endpoint are retained.
+The homepage demo uses fictional sample data and is labeled as a product concept.
+Fieldwork is early access. Hosted AI, shared sign-in, and public subscriptions
+are explicitly described as unavailable or still being prepared.
+
+## Interaction and accessibility
+
+- Theme preference is saved locally; storage failures do not break the site.
+- Preview tabs support arrow keys, Home, and End with ARIA selection state.
+- Mobile navigation and FAQs use native disclosure controls.
+- Gallery images open in a native modal with Escape and close-button support.
+- Trial links preselect Fieldwork in the contact form.
+- Forms use required-field validation and display submission success/failure.
+- Skip links, visible focus, reduced-motion rules, forced-color rules, and
+  backdrop-filter fallbacks are included.
 
 ## Validation
 
-- Verified new local page links, fragment targets, and one primary heading per page.
-- Confirmed `services.html` is byte-for-byte identical to the original homepage.
-- Browser checked the catalog, Fieldwork navigation, FAQ expansion, and console.
-- The browser viewport override did not take effect, so mobile rendering is not
-  yet verified; responsive CSS is included.
+- JavaScript syntax checks passed for both scripts.
+- Local link, asset, fragment, and primary-heading checks passed for all pages.
+- Chrome desktop and 390px mobile layouts were visually reviewed in light/dark
+  appearances; the homepage also fits 320px without horizontal overflow.
+- Verified mobile navigation closes after selection, preview tab switching and
+  keyboard navigation, FAQ expansion, trial topic selection, required fields,
+  gallery image loading, Escape dismissal, and focus restoration.
+- Browser review reported no console warnings or errors.
+- Actual Formspree delivery was not tested: no real contact message was sent.
+
+## Before publishing
+
+1. Review the design and copy, remove `noindex,nofollow` from all three pages,
+   and add canonical URLs and a sitemap for the launch.
+2. Keep `CNAME` as `vividviews.co`. Fieldwork has its own subdomain and deployment.
+3. Test contact delivery to the intended inbox.
+4. Replace the explicitly labeled staging sign-in link with a verified
+   production destination before opening the website to customers.
+5. Connect production signup and tested billing before enabling subscriptions.
+   Shared identity and per-application entitlements require backend work;
+   the static marketing website does not implement them.
