@@ -4,7 +4,8 @@ A new application-first website with a quiet, Apple-inspired layout, translucent
 panels, charcoal and mint colors, generous typography, and light/dark appearances.
 The homepage, Fieldwork page, and Studio page share the same design system.
 
-This branch is a reviewable preview. It has not replaced the live website.
+The public website is published from `main` by GitHub Pages at https://vividviews.co.
+Fieldwork remains invitation-only; this website release does not launch paid billing.
 
 ## Preview
 
@@ -44,14 +45,13 @@ are explicitly described as unavailable or still being prepared.
 - Browser review reported no console warnings or errors.
 - Actual Formspree delivery was not tested: no real contact message was sent.
 
-## Before publishing
+## Publishing and remaining application launch work
 
-1. Review the design and copy, remove `noindex,nofollow` from all three pages,
-   and add canonical URLs and a sitemap for the launch.
-2. Keep `CNAME` as `vividviews.co`. Fieldwork has its own subdomain and deployment.
-3. Test contact delivery to the intended inbox.
-4. Replace the explicitly labeled staging sign-in link with a verified
-   production destination before opening the website to customers.
-5. Connect production signup and tested billing before enabling subscriptions.
-   Shared identity and per-application entitlements require backend work;
-   the static marketing website does not implement them.
+- GitHub Pages publishes the repository root on `main`; keep `CNAME` as `vividviews.co`.
+- All three public pages have canonical URLs and indexable metadata, with robots.txt
+  and sitemap.xml at the root.
+- Public marketing pages direct visitors to early-access requests, not staging login.
+- Test contact delivery to the intended inbox; the direct email link remains available.
+- Connect verified production signup and tested billing before enabling subscriptions.
+  Shared identity and per-application entitlements require backend work; the static
+  marketing website does not implement them.
