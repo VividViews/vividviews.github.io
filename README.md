@@ -67,3 +67,20 @@ controlled recipient and receipt was confirmed. Their links were exercised,
 including one-time use and invalidation of prior sessions after password reset.
 The live Team checkout displayed $99/month and the correct return domain; the
 unpaid session was expired without making a charge.
+
+## Legal pages and policy copies
+
+`/terms.html` and `/privacy.html` contain the initial November 28, 2026 policies
+for VIVID VIEWS LLC. Every public-page footer links to both; the contact form also
+links to the Privacy notice, and the plan section states US-business eligibility.
+The canonical agreement and acceptance records are served by Fieldwork at
+`https://fieldwork.vividviews.co/terms` and `/privacy`.
+
+The marketing policy copies match `fieldwork/static/terms.html` and
+`fieldwork/static/privacy.html`, except for the local stylesheet URL. Keep both
+repositories synchronized when publishing a new policy version. Fieldwork stores
+the exact accepted version; do not silently rewrite a published version. The
+pages describe actual trial/billing/AI/provider behavior and provide a request
+contact. Publication does not replace review by a Texas technology/privacy
+attorney, a written retention/deletion procedure, or any additional data-processing
+agreement required for a customer's use case.
