@@ -5,7 +5,7 @@ panels, charcoal and mint colors, generous typography, and light/dark appearance
 The homepage, Fieldwork page, and Studio page share the same design system.
 
 The public website is published from `main` by GitHub Pages at https://vividviews.co.
-Fieldwork remains invitation-only; this website release does not launch paid billing.
+Fieldwork signup and live subscription billing are available at https://fieldwork.vividviews.co.
 
 ## Preview
 
@@ -14,13 +14,13 @@ http://localhost:8781. All three pages use local CSS, JavaScript, and assets;
 there is no build step or third-party JavaScript dependency.
 
 - `/`: application collection and interactive Fieldwork concept tabs.
-- `/fieldwork/`: features, early-access request links, and FAQs.
+- `/fieldwork/`: features, monthly plans, trial signup links, sign-in, and FAQs.
 - `/services.html`: custom software, automation, visualization gallery, and contact.
 
 The existing Vivid Views portfolio images and Formspree endpoint are retained.
 The homepage demo uses fictional sample data and is labeled as a product concept.
-Fieldwork is early access. Hosted AI, shared sign-in, and public subscriptions
-are explicitly described as unavailable or still being prepared.
+Fieldwork offers a verified-email 30-day trial with no card or automatic charge.
+Hosted AI and shared sign-in across future apps remain explicitly in development.
 
 ## Interaction and accessibility
 
@@ -28,7 +28,7 @@ are explicitly described as unavailable or still being prepared.
 - Preview tabs support arrow keys, Home, and End with ARIA selection state.
 - Mobile navigation and FAQs use native disclosure controls.
 - Gallery images open in a native modal with Escape and close-button support.
-- Trial links preselect Fieldwork in the contact form.
+- Trial links select the appropriate plan on the production signup page.
 - Forms use required-field validation and display submission success/failure.
 - Skip links, visible focus, reduced-motion rules, forced-color rules, and
   backdrop-filter fallbacks are included.
@@ -50,17 +50,20 @@ are explicitly described as unavailable or still being prepared.
 - GitHub Pages publishes the repository root on `main`; keep `CNAME` as `vividviews.co`.
 - All three public pages have canonical URLs and indexable metadata, with robots.txt
   and sitemap.xml at the root.
-- Public marketing pages direct visitors to early-access requests, not staging login.
+- Public Fieldwork links use the production domain; staging remains on its own Railway hostname.
 - Test contact delivery to the intended inbox; the direct email link remains available.
-- Connect verified production signup and tested billing before enabling subscriptions.
-  Shared identity and per-application entitlements require backend work; the static
-  marketing website does not implement them.
+- Shared identity and per-application entitlements for future apps require backend work;
+  the static marketing website does not implement them.
 
-## Prepared Fieldwork signup launch
+## Fieldwork signup launch
 
-The `feat/fieldwork-signup` branch prepares $49/$99/$199 monthly plan cards and
-links to `fieldwork.vividviews.co/signup?plan=starter|team|growth`. Do not merge
-or publish until Fieldwork production has passed email, billing, signup, owner
-setup and final-domain acceptance. The public website stays invitation-only
-until that cutover. Prices match the server-owned Fieldwork catalog. Shared
-sign-in across future applications and hosted AI remain explicitly unavailable.
+The plan cards offer Starter $49, Team $99, and Growth $199 USD per month, matching
+the server-owned Stripe catalog. Trial links use
+`https://fieldwork.vividviews.co/signup?plan=starter|team|growth`. The final domain
+serves Railway production with live Stripe billing; staging retains Stripe test mode.
+
+Production signup, password reset and invitation emails were delivered to a
+controlled recipient and receipt was confirmed. Their links were exercised,
+including one-time use and invalidation of prior sessions after password reset.
+The live Team checkout displayed $99/month and the correct return domain; the
+unpaid session was expired without making a charge.
